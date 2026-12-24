@@ -1,0 +1,69 @@
+<mujoco model="klinchik" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/google-deepmind/mujoco/refs/heads/main/src/xml/generated/mjcf.xsd">
+    <option gravity="0 0 -9.81"/>
+    <default>
+        <joint armature="0.000425" damping="0.03"/>
+        <position kp="2.3" kv="0.08" forcerange="-0.17 0.17"/>
+    </default>
+
+    <worldbody>
+        <light pos="0 0 1.5" dir="0 0 -1"/>
+        <geom name="floor" type="plane" size="1 1 0.1"/>
+
+        <body name="base_link" pos="0 0 0.1">
+            <freejoint />
+            <geom name="torso" type="box" size="0.0396 0.031 0.0306"/>
+
+            <body name="FR_coxa" pos="0.0242 -0.0254 0.0034" euler="0 0 -45">
+                <joint name="FR_coxa_joint" type="hinge" axis="0 0 1"/>
+                <geom name="FR_coxa" type="capsule" size="0.0045" fromto="0 0 0 0.03683  0.00701 -0.01779"/>
+
+                <body name="FR_tibia" pos="0.03683  0.00701 -0.01779">
+                    <joint name="FR_tibia_joint" type="hinge" axis="0 1 0"/>
+                    <geom name="FR_tibia" type="capsule" size="0.0045" fromto="0 0 0 0 0 -0.0425"/>
+                </body>
+            </body>
+
+            <body name="FL_coxa" pos="0.0242 0.0254 0.0034" euler="0 0 45">
+                <joint name="FL_coxa_joint" type="hinge" axis="0 0 1"/>
+                <geom name="FL_coxa" type="capsule" size="0.0045" fromto="0 0 0 0.03683  -0.00701 -0.01779"/>
+
+                <body name="FL_tibia" pos="0.03683 -0.00701 -0.01779">
+                    <joint name="FL_tibia_joint" type="hinge" axis="0 1 0"/>
+                    <geom name="FL_tibia" type="capsule" size="0.0045" fromto="0 0 0 0 0 -0.0425"/>
+                </body>
+            </body>
+
+            <body name="RR_coxa" pos="-0.0242 -0.0254 0.0034" euler="0 0 -135">
+                <joint name="RR_coxa_joint" type="hinge" axis="0 0 1"/>
+                <geom name="RR_coxa" type="capsule" size="0.0045" fromto="0 0 0 0.03683  -0.00701 -0.01779"/>
+
+                <body name="RR_tibia" pos="0.03683 -0.00701 -0.01779">
+                    <joint name="RR_tibia_joint" type="hinge" axis="0 1 0"/>
+                    <geom name="RR_tibia" type="capsule" size="0.0045" fromto="0 0 0 0 0 -0.0425"/>
+                </body>
+            </body>
+
+            <body name="RL_coxa" pos="-0.0242 0.0254 0.0034" euler="0 0 135">
+                <joint name="RL_coxa_joint" type="hinge" axis="0 0 1"/>
+                <geom name="RL_coxa" type="capsule" size="0.0045" fromto="0 0 0 0.03683  0.00701 -0.01779"/>
+
+                <body name="RL_tibia" pos="0.03683 0.00701 -0.01779">
+                    <joint name="RL_tibia_joint" type="hinge" axis="0 1 0"/>
+                    <geom name="RL_tibia" type="capsule" size="0.0045" fromto="0 0 0 0 0 -0.0425"/>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position name="FR_coxa_act"  joint="FR_coxa_joint"/>
+        <position name="FR_tibia_act" joint="FR_tibia_joint"/>
+        <position name="FL_coxa_act"  joint="FL_coxa_joint"/>
+        <position name="FL_tibia_act" joint="FL_tibia_joint"/>
+        <position name="RR_coxa_act"  joint="RR_coxa_joint"/>
+        <position name="RR_tibia_act" joint="RR_tibia_joint"/>
+        <position name="RL_coxa_act"  joint="RL_coxa_joint"/>
+        <position name="RL_tibia_act" joint="RL_tibia_joint"/>
+    </actuator>
+</mujoco>
